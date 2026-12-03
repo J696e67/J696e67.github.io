@@ -1,0 +1,223 @@
+/* Jing Yang — portfolio. Plain CSS, no build step. */
+
+:root {
+  --bg: #f7f5f2;
+  --text: #2b2926;
+  --muted: #77726b;
+  --line: #e3dfd8;
+  --max: 1200px;
+  --pad: clamp(1.25rem, 4vw, 3rem);
+  --font: "EB Garamond", Georgia, "Times New Roman", "Songti SC", serif;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 1.15rem;
+  line-height: 1.6;
+}
+
+img { display: block; max-width: 100%; height: auto; }
+
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+a:hover { color: var(--muted); }
+
+/* ---------- Header ---------- */
+
+.site-header {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 2rem var(--pad) 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+}
+
+.site-name {
+  font-size: 1.4rem;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+}
+
+.site-nav { display: flex; flex-wrap: wrap; gap: 0.4rem 1.5rem; }
+
+.site-nav a {
+  text-decoration: none;
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+.site-nav a:hover,
+.site-nav a[aria-current="page"] { color: var(--text); }
+.site-nav a[aria-current="page"] { border-bottom: 1px solid var(--text); }
+
+/* ---------- Layout ---------- */
+
+main {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 2rem var(--pad) 5rem;
+}
+
+.prose { max-width: 40rem; }
+.prose p { margin: 0 0 1.1em; }
+
+h1, h2, h3 { font-weight: 400; line-height: 1.25; }
+h1 { font-size: clamp(1.9rem, 4vw, 2.6rem); margin: 0 0 1rem; }
+h2 { font-size: 1.6rem; margin: 3.5rem 0 1rem; }
+h3 { font-size: 1.25rem; margin: 2rem 0 0.5rem; }
+
+.meta { color: var(--muted); margin: 0 0 1.5rem; }
+
+.placeholder {
+  background: #fff3c4;
+  color: #6b5200;
+  padding: 0 0.25em;
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: 0.85em;
+}
+
+/* ---------- Home ---------- */
+
+.intro { max-width: 42rem; margin: 2rem 0 3rem; }
+.intro h1 { margin-bottom: 0.5rem; }
+.intro p { font-size: 1.3rem; color: var(--muted); margin: 0; }
+
+.home-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: clamp(1rem, 2.5vw, 2rem);
+}
+
+/* ---------- Image grids ---------- */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+  gap: clamp(1rem, 2.5vw, 2rem);
+  margin: 2rem 0;
+}
+
+figure { margin: 0; }
+
+.thumb {
+  display: block;
+  overflow: hidden;
+  background: #ece9e4;
+  cursor: zoom-in;
+}
+.thumb img {
+  width: 100%;
+  transition: opacity 0.3s ease;
+}
+.thumb:hover img { opacity: 0.88; }
+
+.home-grid .thumb img,
+.work-card .thumb img { aspect-ratio: 4 / 3; object-fit: cover; }
+.grid { align-items: start; }
+
+figcaption {
+  font-size: 0.95rem;
+  color: var(--muted);
+  margin-top: 0.5rem;
+  line-height: 1.45;
+}
+
+/* ---------- Works index ---------- */
+
+.series { margin-bottom: 4rem; }
+.series > .prose { margin-bottom: 1.5rem; }
+
+.work-card { text-decoration: none; display: block; }
+.work-card .thumb { cursor: pointer; }
+.work-card h3 { margin: 0.75rem 0 0.1rem; }
+.work-card p { margin: 0; color: var(--muted); font-size: 1rem; }
+
+.back { display: inline-block; margin-bottom: 1.5rem; color: var(--muted); text-decoration: none; }
+.back:hover { color: var(--text); }
+
+/* ---------- Footer ---------- */
+
+.site-footer {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 2rem var(--pad) 3rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* ---------- Lightbox ---------- */
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3.5rem 1rem 1rem;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease, visibility 0.25s;
+}
+.lightbox.open { opacity: 1; visibility: visible; }
+
+.lightbox img {
+  max-width: 100%;
+  max-height: calc(100vh - 8rem);
+  max-height: calc(100dvh - 8rem);
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.lightbox-caption {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin-top: 0.75rem;
+  text-align: center;
+  max-width: 40rem;
+  min-height: 1.4em;
+}
+
+.lightbox button {
+  position: absolute;
+  background: none;
+  border: 0;
+  color: var(--text);
+  font: inherit;
+  font-size: 2rem;
+  line-height: 1;
+  padding: 0.75rem 1rem;
+  cursor: pointer;
+}
+.lightbox button:hover { color: var(--muted); }
+.lightbox .lb-close { top: 0.5rem; right: 0.5rem; }
+.lightbox .lb-prev { left: 0.25rem; top: 50%; transform: translateY(-50%); }
+.lightbox .lb-next { right: 0.25rem; top: 50%; transform: translateY(-50%); }
+
+body.no-scroll { overflow: hidden; }
+
+/* ---------- Phones ---------- */
+
+@media (max-width: 640px) {
+  body { font-size: 1.08rem; }
+  .site-header { padding-top: 1.25rem; }
+  .home-grid { grid-template-columns: 1fr; }
+  .lightbox .lb-prev, .lightbox .lb-next { top: auto; bottom: 0.5rem; transform: none; }
+  .lightbox img { max-height: calc(100dvh - 10rem); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
