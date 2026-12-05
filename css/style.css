@@ -239,3 +239,100 @@ body.no-scroll { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
 }
+
+/* =========================================================
+   Gallery style (after vandorenwaxter.com): white ground,
+   centred header and titles, spaced capitals, soft photos.
+   ========================================================= */
+
+:root {
+  --bg: #ffffff;
+  --text: #2b2b2b;
+  --muted: #6b6b6b;
+  --line: #e6e6e6;
+  --caps-spacing: 0.14em;
+  /* photo softening: gentle colour, lower contrast, a little lift */
+  --soften: saturate(0.82) contrast(0.9) brightness(1.04);
+}
+
+/* Header: name centred, nav centred beneath, hairline below */
+.site-header {
+  max-width: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.4rem;
+  padding: 2.6rem var(--pad) 1.4rem;
+  border-bottom: 1px solid var(--line);
+}
+.site-name {
+  font-size: 1.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.site-nav { justify-content: center; gap: 0.5rem 2.4rem; }
+.site-nav a {
+  font-size: 0.82rem;
+  letter-spacing: var(--caps-spacing);
+  text-transform: uppercase;
+  padding-bottom: 0.2rem;
+}
+.site-nav a[aria-current="page"] { border-bottom: 0; color: var(--text); }
+
+main { padding-top: 3.5rem; }
+
+/* Page titles: centred capitals */
+main > h1,
+.intro h1 {
+  text-align: center;
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin: 1rem 0 3rem;
+}
+.back { display: block; text-align: center; margin-bottom: 1rem; font-size: 0.85rem; letter-spacing: var(--caps-spacing); text-transform: uppercase; }
+.meta { text-align: center; }
+main > .prose, .series > .prose { margin-left: auto; margin-right: auto; }
+
+/* Home intro centred */
+.intro { max-width: 44rem; margin: 1.5rem auto 4.5rem; text-align: center; }
+.intro h1 { margin-bottom: 1rem; }
+
+/* Section headings: quiet capitals */
+h2 {
+  font-size: 1.15rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.series > h2 { text-align: center; margin-top: 4.5rem; }
+.story h2 { font-size: 1.15rem; }
+
+/* Captions and work titles: small centred capitals in grey */
+figcaption,
+.work-card h3,
+.work-card p { text-align: center; }
+.home-grid figcaption,
+.work-card h3 {
+  font-size: 0.85rem;
+  letter-spacing: var(--caps-spacing);
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.home-grid figcaption a { text-decoration: none; }
+.work-card h3 { margin-top: 1.1rem; }
+.work-card p { font-size: 0.92rem; }
+.work-card p + p { max-width: 30rem; margin-left: auto; margin-right: auto; }
+
+/* More air between images */
+.grid, .home-grid { gap: clamp(1.5rem, 4vw, 3.5rem); }
+
+/* Softened photos on the page (the full-size viewer keeps true colour) */
+main img {
+  filter: var(--soften);
+  transition: filter 0.4s ease, opacity 0.3s ease;
+}
+.thumb { background: #f3f3f3; }
+
+.site-footer { text-align: center; border-top-color: var(--line); }
+.series .grid > .work-card:only-child { grid-column: 1 / -1; width: 100%; max-width: 680px; margin: 0 auto; }
+.home-grid + p { text-align: center; }
