@@ -89,10 +89,24 @@ h3 { font-size: 1.25rem; margin: 2rem 0 0.5rem; }
 .intro { max-width: 42rem; margin: 2rem 0 3rem; }
 .intro h1 { margin-bottom: 0.5rem; }
 .intro p { font-size: 1.3rem; color: var(--muted); margin: 0; }
+.intro .tagline { color: var(--text); margin-top: 1rem; }
+
+.story {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: start;
+  margin: 0 0 4.5rem;
+}
+.story h2 { margin-top: 0; }
+.story-image .thumb img { width: 100%; }
+@media (max-width: 900px) {
+  .story { grid-template-columns: 1fr; }
+}
 
 .home-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: clamp(1rem, 2.5vw, 2rem);
 }
 @media (max-width: 900px) {
@@ -142,6 +156,7 @@ figcaption {
 .work-card .thumb { cursor: pointer; }
 .work-card h3 { margin: 0.75rem 0 0.1rem; }
 .work-card p { margin: 0; color: var(--muted); font-size: 1rem; }
+.work-card p + p { margin-top: 0.4rem; }
 
 .back { display: inline-block; margin-bottom: 1.5rem; color: var(--muted); text-decoration: none; }
 .back:hover { color: var(--text); }
