@@ -336,3 +336,6 @@ main img {
 .site-footer { text-align: center; border-top-color: var(--line); }
 .series .grid > .work-card:only-child { grid-column: 1 / -1; width: 100%; max-width: 680px; margin: 0 auto; }
 .home-grid + p { text-align: center; }
+.home-series { text-align: center; margin: 0 0 2.5rem; }
+@media (min-width: 900px) { .home-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 1000px) { .series .grid, .grid-3 { grid-template-columns: repeat(3, 1fr); } }
