@@ -436,3 +436,16 @@ main img {
 .prose .credit { font-size: 0.85rem; line-height: 1.55; color: #666; margin-top: 1.5rem; }
 /* Two-up image grid (e.g. Elsewhere, Still detail page) */
 @media (min-width: 700px) { .series .grid.grid-2, .grid.grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* CV-style lists (About, Workshops) */
+.cv-list { list-style: none; padding: 0; margin: 0 0 1.5rem; }
+.cv-list li { position: relative; padding-left: 7rem; margin-bottom: 0.9rem; }
+.cv-year { position: absolute; left: 0; top: 0.1em; color: var(--muted); font-size: 0.92em; }
+@media (max-width: 640px) {
+  .cv-list li { padding-left: 0; }
+  .cv-year { position: static; display: block; }
+}
+/* Two-up grid: one 4:3 crop so rows and captions line up */
+.grid.grid-2 .thumb img { aspect-ratio: 4 / 3; object-fit: cover; }
+/* Detail pages: one 4:3 frame for every photo (click opens the full image) */
+.grid:not(.keep-ratio) .thumb img { aspect-ratio: 4 / 3; object-fit: cover; }
+@media (min-width: 1000px) { .grid.grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
