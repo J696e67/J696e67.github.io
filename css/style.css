@@ -445,7 +445,13 @@ main img {
   .cv-year { position: static; display: block; }
 }
 /* Two-up grid: one 4:3 crop so rows and captions line up */
-.grid.grid-2 .thumb img { aspect-ratio: 4 / 3; object-fit: cover; }
+.grid.grid-2:not(.keep-ratio) .thumb img { aspect-ratio: 4 / 3; object-fit: cover; }
 /* Detail pages: one 4:3 frame for every photo (click opens the full image) */
 .grid:not(.keep-ratio) .thumb img { aspect-ratio: 4 / 3; object-fit: cover; }
 @media (min-width: 1000px) { .grid.grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* Works grid: an odd last card sits centred at single width */
+@media (min-width: 769px) {
+  .works-index .works-grid > .work:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc((100% - clamp(2rem, 4vw, 3.5rem)) / 2); }
+}
+.prose .lead-line { font-size: 1.2rem; font-style: italic; text-align: center; margin: 0.5rem 0 1rem; }
+@media (min-width: 900px) { .home-grid.home-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
