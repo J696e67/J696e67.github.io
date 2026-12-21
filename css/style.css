@@ -455,3 +455,14 @@ main img {
 }
 .prose .lead-line { font-size: 1.2rem; font-style: italic; text-align: center; margin: 0.5rem 0 1rem; }
 @media (min-width: 900px) { .home-grid.home-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Workshops: upcoming block, text beside poster */
+.upcoming { max-width: 40rem; margin: 0 auto 4rem; }
+.upcoming .prose { max-width: none; margin: 0; padding: 0; }
+.upcoming h3 { margin-top: 0; }
+.upcoming .meta { color: #666; font-size: 0.9rem; margin-top: -0.5rem; text-align: left; }
+.upcoming figure { margin: 1.5rem auto 0; max-width: 20rem; }
+@media (min-width: 768px) {
+  .upcoming { display: grid; grid-template-columns: minmax(0, 1fr) 14rem; gap: 2.5rem; align-items: start; }
+  .upcoming figure { margin: 0; }
+}
