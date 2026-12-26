@@ -466,3 +466,23 @@ main img {
   .upcoming { display: grid; grid-template-columns: minmax(0, 1fr) 14rem; gap: 2.5rem; align-items: start; }
   .upcoming figure { margin: 0; }
 }
+
+/* A lone last photo in a 3-column grid sits in the middle */
+@media (min-width: 1000px) {
+  .grid.grid-3 > figure:last-child:nth-child(3n+1) { grid-column: 2; }
+}
+
+/* Square crop for a grid of mostly portrait photos */
+.grid.square .thumb img { aspect-ratio: 1 / 1; object-fit: cover; }
+
+/* Year of the Goat: character profiles */
+.characters { max-width: 48rem; margin: 2.5rem auto 4rem; display: grid; gap: 2.5rem; }
+.character h2 { margin: 0 0 1rem; padding-bottom: 0.6rem; border-bottom: 1px solid #e5e5e5; }
+.character dl { margin: 0; display: grid; grid-template-columns: 7.5rem 1fr; gap: 0.5rem 1rem; }
+.character dt { color: #666; font-size: 0.85rem; letter-spacing: 0.04em; text-transform: uppercase; padding-top: 0.15rem; }
+.character dd { margin: 0; line-height: 1.5; }
+@media (min-width: 768px) { .characters { grid-template-columns: 1fr 1fr; gap: 3.5rem; } }
+.character figure { margin: 0 0 1.5rem; }
+.character .thumb img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block; }
+.grid.grid-2.square { max-width: 48rem; margin-left: auto; margin-right: auto; }
+.grid.grid-2.square .thumb img { aspect-ratio: 1 / 1; }
