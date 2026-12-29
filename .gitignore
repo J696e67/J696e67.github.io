@@ -1,3 +1,5 @@
 originals/
 .DS_Store
 *.pdf
+Rednote/
+.claude/

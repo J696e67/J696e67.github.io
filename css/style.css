@@ -486,3 +486,7 @@ main img {
 .character .thumb img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block; }
 .grid.grid-2.square { max-width: 48rem; margin-left: auto; margin-right: auto; }
 .grid.grid-2.square .thumb img { aspect-ratio: 1 / 1; }
+
+/* Videos */
+.grid.videos { grid-template-columns: minmax(0, 1fr); max-width: 40rem; margin-left: auto; margin-right: auto; }
+.grid.videos video { display: block; width: 100%; height: auto; aspect-ratio: 295 / 158; background: #000; }
