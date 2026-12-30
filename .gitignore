@@ -1,5 +1,7 @@
 originals/
 .DS_Store
 *.pdf
+!files/fu-workshop-guide.pdf
+!files/fu-workshop-guide-en.pdf
 Rednote/
 .claude/
