@@ -490,3 +490,13 @@ main img {
 /* Videos */
 .grid.videos { grid-template-columns: minmax(0, 1fr); max-width: 40rem; margin-left: auto; margin-right: auto; }
 .grid.videos video { display: block; width: 100%; height: auto; aspect-ratio: 295 / 158; background: #000; }
+
+/* Year of the Goat: children's designs, text above a row of four steps */
+.processes { max-width: 48rem; margin: 2rem auto 4rem; display: grid; gap: 3rem; }
+.processes h2 { margin: 1.5rem 0 0; text-align: center; }
+.process h3 { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin: 0 0 1rem; padding-bottom: 0.6rem; border-bottom: 1px solid #e5e5e5; font-size: 1rem; letter-spacing: 0.12em; text-transform: uppercase; }
+.process .age { flex: none; color: #666; font-size: 0.85rem; letter-spacing: 0.04em; }
+.process p { margin: 0 0 1.5rem; max-width: 40rem; }
+.steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 1rem; }
+.steps .thumb img { aspect-ratio: 12 / 11; object-fit: cover; }
+@media (min-width: 700px) { .steps { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; } }
